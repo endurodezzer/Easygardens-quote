@@ -1590,16 +1590,6 @@ Sent via Easygardens Instant Estimator`;
   </script>
 </body>
 </html>
-
-          /* ==========================================================================
-       USER INTERACTION HANDLERS & LIVE PRICING ENGINE
-       ========================================================================== */
-    function selectTier(serviceId, tierId) {
-      serviceConfigs[serviceId].tierId = tierId;
-      renderConfigurators();
-      recalculate();
-    }
-
     function updateSize(serviceId, newSize) {
       serviceConfigs[serviceId].size = newSize;
       const badge = document.getElementById(`sizeBadge-${serviceId}`);
@@ -1773,75 +1763,3 @@ Sent via Easygardens Instant Estimator`;
     }
 
     function renderOwnerInputs() {
-      const container = document.getElementById('ownerRateInputs');
-      let html = '<div class="owner-grid">';
-      Object.values(catalogue).forEach(srv => {
-        srv.tiers.forEach(tier => {
-          html += `
-            <div class="owner-row">
-              <label>${srv.name}: ${tier.label} (&pound;/${srv.unit})</label>
-              <div class="owner-inputs">
-                <input type="number" id="rate-min-${srv.id}-${tier.id}" value="${tier.minRate}" aria-label="Min rate" />
-                <span>to</span>
-                <input type="number" id="rate-max-${srv.id}-${tier.id}" value="${tier.maxRate}" aria-label="Max rate" />
-              </div>
-            </div>
-          `;
-        });
-      });
-      html += '</div>';
-      container.innerHTML = html;
-    }
-
-    function saveOwnerRates() {
-      Object.values(catalogue).forEach(srv => {
-        srv.tiers.forEach(tier => {
-          const minEl = document.getElementById(`rate-min-${srv.id}-${tier.id}`);
-          const maxEl = document.getElementById(`rate-max-${srv.id}-${tier.id}`);
-          if (minEl && maxEl) {
-            tier.minRate = Math.max(1, Number(minEl.value) || tier.minRate);
-            tier.maxRate = Math.max(tier.minRate, Number(maxEl.value) || tier.maxRate);
-          }
-        });
-      });
-      localStorage.setItem('easygardens_custom_catalogue_v1', JSON.stringify(catalogue));
-      renderConfigurators();
-      recalculate();
-      alert('Rates updated and saved on this device!');
-    }
-
-    function resetOwnerRates() {
-      localStorage.removeItem('easygardens_custom_catalogue_v1');
-      catalogue = JSON.parse(JSON.stringify(DEFAULT_CATALOGUE));
-      renderOwnerInputs();
-      renderConfigurators();
-      recalculate();
-      alert('Rates reset to default 2026 Cheshire guide prices.');
-    }
-
-    function copyUpdatedConfig() {
-      const jsonStr = JSON.stringify(catalogue, null, 2);
-      navigator.clipboard.writeText(jsonStr).then(() => {
-        alert('Updated rate settings copied to clipboard! Paste into DEFAULT_CATALOGUE in your HTML file to make permanent.');
-      });
-    }
-
-    /* ==========================================================================
-       INITIALISATION & LOCAL STORAGE RESTORE
-       ========================================================================== */
-    (function init() {
-      try {
-        const saved = localStorage.getItem('easygardens_custom_catalogue_v1');
-        if (saved) {
-          catalogue = JSON.parse(saved);
-        }
-      } catch (e) {
-        console.warn('Could not restore saved rates', e);
-      }
-      renderServiceGrid();
-      renderConfigurators();
-      recalculate();
-    })();
-  </script>
-</body>
-</html>
