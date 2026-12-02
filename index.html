@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -852,3 +851,502 @@
       border-radius: var(--radius-md);
       padding: 18px;
       text-a
+      text-align: left;
+      box-shadow: var(--shadow-md);
+    }
+
+    .owner-panel.open {
+      display: block;
+    }
+
+    .owner-panel h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .owner-panel p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .owner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .owner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .owner-row label {
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .owner-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .owner-inputs input {
+      width: 66px;
+      padding: 5px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+
+    .owner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-small {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-reset {
+      background: #E2E8F0;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Easygardens</h1>
+          <div class="brand-tagline">Instant Landscaping Ballpark Estimator</div>
+        </div>
+      </div>
+      <div class="trust-badges">
+        <span class="badge">&#10003; Nantwich, Crewe &amp; Congleton</span>
+        <span class="badge">&#10003; Honest 2026 Cheshire Guide Prices</span>
+        <span class="badge">&#10003; Free Written Site Quotes</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="step-section" aria-labelledby="step1-heading">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div>
+          <h2 class="step-title" id="step1-heading">What are you planning?</h2>
+          <p class="step-subtitle">Tap one or more services to build your combined project guide</p>
+        </div>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="step-section" aria-labelledby="step2-heading">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div>
+          <h2 class="step-title" id="step2-heading">Size, Specification &amp; Ground Prep</h2>
+          <p class="step-subtitle">Adjust measurements using the quick presets or slider</p>
+        </div>
+      </div>
+      <div id="configuratorContainer"></div>
+      <div class="prep-divider">
+        <label class="field-label">Existing Ground &amp; Site Preparation</label>
+        <div class="option-list" id="prepOptions">
+          <button type="button" class="option-btn active" data-prep="standard" onclick="selectPrep('standard')">
+            <div>
+              <div class="option-btn-title">Standard Dig-Out &amp; Sub-Base</div>
+              <div class="option-btn-sub">Normal lawn or soil excavation (included in guide rates)</div>
+            </div>
+            <span class="option-btn-rate">Included</span>
+          </button>
+          <button type="button" class="option-btn" data-prep="clearance" onclick="selectPrep('clearance')">
+            <div>
+              <div class="option-btn-title">Heavy Clearance / Old Patio Removal</div>
+              <div class="option-btn-sub">Breaking up concrete, lifting old slabs, or skip waste removal</div>
+            </div>
+            <span class="option-btn-rate">+15%</span>
+          </button>
+          <button type="button" class="option-btn" data-prep="sloped" onclick="selectPrep('sloped')">
+            <div>
+              <div class="option-btn-title">Sloped Garden / Steps / Retaining</div>
+              <div class="option-btn-sub">Extra levels, sleeper retaining edges, or restricted barrow access</div>
+            </div>
+            <span class="option-btn-rate">+22%</span>
+          </button>
+        </div>
+      </div>
+    </section>
+        <!-- STEP 3: LIVE ESTIMATE SUMMARY -->
+    <section class="estimate-card" aria-labelledby="step3-heading">
+      <div class="estimate-label" id="step3-heading">Step 3 &bull; Instant Ballpark Guide</div>
+      <div class="estimate-range" id="estimateRange">&pound;0 &ndash; &pound;0</div>
+      <div class="breakdown-list" id="breakdownList"></div>
+      <div class="included-box">
+        <div class="included-title">What&rsquo;s Typically Included in Our Quotes:</div>
+        <div class="included-grid">
+          <div class="included-item">&#10003; Ground excavation &amp; prep</div>
+          <div class="included-item">&#10003; Full compacted sub-base</div>
+          <div class="included-item">&#10003; Quality materials &amp; fixings</div>
+          <div class="included-item">&#10003; Tidy site &amp; waste removal</div>
+        </div>
+      </div>
+      <div class="disclaimer-box">
+        <strong>Ballpark Guide Only:</strong> Based on typical 2026 Cheshire project specifications. Every garden is different&mdash;your exact fixed price is confirmed in writing after a free, no-obligation site visit.
+      </div>
+    </section>
+
+    <!-- STEP 4: REQUEST A FREE SITE VISIT -->
+    <section class="step-section" id="leadSection" aria-labelledby="step4-heading">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div>
+          <h2 class="step-title" id="step4-heading">Book Your Free Site Visit</h2>
+          <p class="step-subtitle">Generate your quote summary and send it straight to Des in one tap</p>
+        </div>
+      </div>
+      <form id="quoteForm" onsubmit="handleGenerateQuote(event)">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="field-label" for="custName">Your Name *</label>
+            <input class="input-control" type="text" id="custName" name="custName" placeholder="e.g. Sarah Jenkins" required />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="custPostcode">Postcode / Town *</label>
+            <input class="input-control" type="text" id="custPostcode" name="custPostcode" placeholder="e.g. CW5 5AA or Nantwich" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="custPhone">Phone or WhatsApp Number *</label>
+          <input class="input-control" type="tel" id="custPhone" name="custPhone" placeholder="e.g. 07700 900123" required />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="custNotes">Extra Notes (Optional)</label>
+          <textarea class="input-control" id="custNotes" name="custNotes" placeholder="Tell us about garden access, slopes, old patio removal, or preferred dates..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Generate Quote Summary &amp; Send Options</button>
+      </form>
+      <div class="dispatch-panel" id="dispatchPanel">
+        <label class="field-label">Your Ready-to-Send Quote Summary:</label>
+        <div class="summary-preview" id="summaryPreview"></div>
+        <div class="action-stack">
+          <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp">Send Quote via WhatsApp (Fastest)</a>
+          <button type="button" class="btn-action btn-messenger" onclick="copyForMessenger()">
+            <span id="copyBtnText">Copy Quote Summary to Paste in Facebook Messenger</span>
+          </button>
+          <a id="emailLink" href="#" class="btn-action btn-email">Send via Email App</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-bar-inner">
+      <div>
+        <div class="sticky-price-label">Estimated Guide</div>
+        <div class="sticky-price-val" id="stickyPriceVal">&pound;0 &ndash; &pound;0</div>
+      </div>
+      <a href="#leadSection" class="sticky-cta">Book Free Site Visit &darr;</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div><strong>Easygardens</strong> &bull; Professional Landscaping Across Nantwich, Crewe &amp; Congleton</div>
+    <div style="margin-top: 4px;">Direct Sole-Trader Service &bull; No Middlemen &bull; Free Written Quotes</div>
+    <button type="button" class="owner-toggle-btn" onclick="toggleOwnerPanel()">&#9881; Adjust Guide Rates (Owner)</button>
+    <div class="owner-panel" id="ownerPanel">
+      <h3>Owner Rate Customiser (Saved on This Device)</h3>
+      <p>Update your ballpark guide rates below. Changes update the live calculator immediately. To make changes permanent for all visitors, copy the updated config and paste it into your GitHub HTML file.</p>
+      <div id="ownerRateInputs"></div>
+      <div class="owner-actions">
+        <button type="button" class="btn-small btn-save" onclick="saveOwnerRates()">Save &amp; Apply Rates</button>
+        <button type="button" class="btn-small btn-reset" onclick="resetOwnerRates()">Reset to Defaults</button>
+        <button type="button" class="btn-small btn-reset" onclick="copyUpdatedConfig()">Copy Updated Rate Settings</button>
+      </div>
+    </div>
+  </footer>
+          /* ==========================================================================
+       USER INTERACTION HANDLERS & LIVE PRICING ENGINE
+       ========================================================================== */
+    function selectTier(serviceId, tierId) {
+      serviceConfigs[serviceId].tierId = tierId;
+      renderConfigurators();
+      recalculate();
+    }
+
+    function updateSize(serviceId, newSize) {
+      serviceConfigs[serviceId].size = newSize;
+      const badge = document.getElementById(`sizeBadge-${serviceId}`);
+      if (badge) {
+        badge.textContent = `${newSize} ${catalogue[serviceId].unit}`;
+      }
+      renderConfigurators();
+      recalculate();
+    }
+
+    function toggleGate(checked) {
+      serviceConfigs.fencing.includeGate = checked;
+      recalculate();
+    }
+
+    function selectPrep(prepKey) {
+      selectedPrep = prepKey;
+      document.querySelectorAll('#prepOptions .option-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.prep === prepKey);
+      });
+      recalculate();
+    }
+
+    function formatGBP(val) {
+      return '£' + Math.round(val).toLocaleString('en-GB');
+    }
+
+    function roundToNearest50(val) {
+      return Math.round(val / 50) * 50;
+    }
+
+    function calculateQuoteData() {
+      const prepObj = PREP_MULTIPLIERS[selectedPrep];
+      let rawMin = 0;
+      let rawMax = 0;
+      const lineItems = [];
+
+      selectedServices.forEach(id => {
+        const srv = catalogue[id];
+        const cfg = serviceConfigs[id];
+        const tier = srv.tiers.find(t => t.id === cfg.tierId) || srv.tiers[0];
+
+        let itemMin = cfg.size * tier.minRate * prepObj.mult;
+        let itemMax = cfg.size * tier.maxRate * prepObj.mult;
+
+        lineItems.push({
+          name: `${srv.name} — ${tier.label}`,
+          meta: `Approx. ${cfg.size} ${srv.unit}${selectedPrep !== 'standard' ? ' • ' + prepObj.label : ''}`,
+          min: roundToNearest50(itemMin),
+          max: roundToNearest50(itemMax)
+        });
+
+        rawMin += itemMin;
+        rawMax += itemMax;
+
+        if (id === 'fencing' && cfg.includeGate) {
+          lineItems.push({
+            name: 'Matching Heavy-Duty Garden Gate',
+            meta: 'Includes framed gate, ironmongery & hanging post',
+            min: srv.gatePrice.min,
+            max: srv.gatePrice.max
+          });
+          rawMin += srv.gatePrice.min;
+          rawMax += srv.gatePrice.max;
+        }
+      });
+
+      return {
+        totalMin: roundToNearest50(rawMin),
+        totalMax: roundToNearest50(rawMax),
+        prepLabel: prepObj.label,
+        lineItems
+      };
+    }
+
+    function recalculate() {
+      const data = calculateQuoteData();
+      const rangeStr = `${formatGBP(data.totalMin)} – ${formatGBP(data.totalMax)}`;
+
+      document.getElementById('estimateRange').textContent = rangeStr;
+      document.getElementById('stickyPriceVal').textContent = rangeStr;
+
+      const breakdownEl = document.getElementById('breakdownList');
+      breakdownEl.innerHTML = data.lineItems.map(item => `
+        <div class="breakdown-item">
+          <div>
+            <span class="breakdown-item-name">${item.name}</span>
+            <span class="breakdown-item-meta">${item.meta}</span>
+          </div>
+          <div class="breakdown-item-price">${formatGBP(item.min)} – ${formatGBP(item.max)}</div>
+        </div>
+      `).join('');
+
+      if (document.getElementById('dispatchPanel').classList.contains('visible')) {
+        buildDispatchSummary();
+      }
+    }
+
+    /* ==========================================================================
+       LEAD CAPTURE & ONE-TAP WHATSAPP / MESSENGER / EMAIL DISPATCH
+       ========================================================================== */
+    let latestSummaryText = '';
+
+    function handleGenerateQuote(event) {
+      event.preventDefault();
+      buildDispatchSummary();
+      const panel = document.getElementById('dispatchPanel');
+      panel.classList.add('visible');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function buildDispatchSummary() {
+      const name = document.getElementById('custName').value.trim() || 'Customer';
+      const postcode = document.getElementById('custPostcode').value.trim() || 'Not specified';
+      const phone = document.getElementById('custPhone').value.trim() || 'Not specified';
+      const notes = document.getElementById('custNotes').value.trim();
+      const data = calculateQuoteData();
+
+      const itemsBlock = data.lineItems
+        .map(item => `• ${item.name} (${item.meta}): ${formatGBP(item.min)} – ${formatGBP(item.max)}`)
+        .join('\n');
+
+      latestSummaryText =
+`Hi Des, I've just used the Easygardens Ballpark Estimator and would like to arrange a free site visit.
+
+*CUSTOMER DETAILS*
+Name: ${name}
+Postcode / Area: ${postcode}
+Phone: ${phone}
+
+*PROJECT ESTIMATE*
+${itemsBlock}
+Site Conditions: ${data.prepLabel}
+Estimated Ballpark Guide: ${formatGBP(data.totalMin)} – ${formatGBP(data.totalMax)}
+${notes ? `\nNotes: ${notes}` : ''}
+
+Sent via Easygardens Instant Estimator`;
+
+      document.getElementById('summaryPreview').textContent = latestSummaryText;
+
+      const waText = encodeURIComponent(latestSummaryText);
+      document.getElementById('whatsappLink').href = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${waText}`;
+
+      const emailSubj = encodeURIComponent(`Easygardens Quote Enquiry – ${name} (${postcode})`);
+      const emailBody = encodeURIComponent(latestSummaryText);
+      document.getElementById('emailLink').href = `mailto:${BUSINESS_CONFIG.emailAddress}?subject=${emailSubj}&body=${emailBody}`;
+    }
+
+    function copyForMessenger() {
+      if (!latestSummaryText) return;
+      navigator.clipboard.writeText(latestSummaryText).then(() => {
+        const btnText = document.getElementById('copyBtnText');
+        btnText.textContent = '✓ Copied! Now Paste into Facebook Messenger';
+        setTimeout(() => {
+          btnText.textContent = 'Copy Quote Summary to Paste in Facebook Messenger';
+        }, 4000);
+      }).catch(() => {
+        alert('Summary ready — please select and copy the text box above to paste into Messenger.');
+      });
+    }
+
+    /* ==========================================================================
+       OWNER RATE EDITOR (FOOTER CUSTOMISER FOR DES)
+       ========================================================================== */
+    function toggleOwnerPanel() {
+      const panel = document.getElementById('ownerPanel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        renderOwnerInputs();
+      }
+    }
+
+    function renderOwnerInputs() {
+      const container = document.getElementById('ownerRateInputs');
+      let html = '<div class="owner-grid">';
+      Object.values(catalogue).forEach(srv => {
+        srv.tiers.forEach(tier => {
+          html += `
+            <div class="owner-row">
+              <label>${srv.name}: ${tier.label} (&pound;/${srv.unit})</label>
+              <div class="owner-inputs">
+                <input type="number" id="rate-min-${srv.id}-${tier.id}" value="${tier.minRate}" aria-label="Min rate" />
+                <span>to</span>
+                <input type="number" id="rate-max-${srv.id}-${tier.id}" value="${tier.maxRate}" aria-label="Max rate" />
+              </div>
+            </div>
+          `;
+        });
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function saveOwnerRates() {
+      Object.values(catalogue).forEach(srv => {
+        srv.tiers.forEach(tier => {
+          const minEl = document.getElementById(`rate-min-${srv.id}-${tier.id}`);
+          const maxEl = document.getElementById(`rate-max-${srv.id}-${tier.id}`);
+          if (minEl && maxEl) {
+            tier.minRate = Math.max(1, Number(minEl.value) || tier.minRate);
+            tier.maxRate = Math.max(tier.minRate, Number(maxEl.value) || tier.maxRate);
+          }
+        });
+      });
+      localStorage.setItem('easygardens_custom_catalogue_v1', JSON.stringify(catalogue));
+      renderConfigurators();
+      recalculate();
+      alert('Rates updated and saved on this device!');
+    }
+
+    function resetOwnerRates() {
+      localStorage.removeItem('easygardens_custom_catalogue_v1');
+      catalogue = JSON.parse(JSON.stringify(DEFAULT_CATALOGUE));
+      renderOwnerInputs();
+      renderConfigurators();
+      recalculate();
+      alert('Rates reset to default 2026 Cheshire guide prices.');
+    }
+
+    function copyUpdatedConfig() {
+      const jsonStr = JSON.stringify(catalogue, null, 2);
+      navigator.clipboard.writeText(jsonStr).then(() => {
+        alert('Updated rate settings copied to clipboard! Paste into DEFAULT_CATALOGUE in your HTML file to make permanent.');
+      });
+    }
+
+    /* ==========================================================================
+       INITIALISATION & LOCAL STORAGE RESTORE
+       ========================================================================== */
+    (function init() {
+      try {
+        const saved = localStorage.getItem('easygardens_custom_catalogue_v1');
+        if (saved) {
+          catalogue = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('Could not restore saved rates', e);
+      }
+      renderServiceGrid();
+      renderConfigurators();
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
