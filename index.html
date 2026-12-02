@@ -1095,7 +1095,502 @@
         <button type="button" class="btn-small btn-reset" onclick="copyUpdatedConfig()">Copy Updated Rate Settings</button>
       </div>
     </div>
-  </footer>
+  </footer>  <script>
+    const BUSINESS_CONFIG = {
+      businessName: 'Easygardens',
+      whatsappNumber: '447000000000',
+      emailAddress: 'quotes@easygardens.co.uk'
+    };
+
+    const DEFAULT_CATALOGUE = {
+      patio: {
+        id: 'patio',
+        name: 'Patio & Paving',
+        hint: 'Porcelain, Indian stone, York stone',
+        unit: 'm²',
+        minSize: 8,
+        maxSize: 100,
+        step: 1,
+        defaultSize: 24,
+        presets: [
+          { label: 'Small', val: 15 },
+          { label: 'Medium', val: 25 },
+          { label: 'Large', val: 45 }
+        ],
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>',
+        tiers: [
+          { id: 'indian', label: 'Indian Sandstone Paving', desc: 'Natural riven slabs, full mortar bed & pointing', minRate: 115, maxRate: 145 },
+          { id: 'porcelain', label: '20mm Outdoor Porcelain', desc: 'Slurry-primed, low-maintenance modern finish', minRate: 135, maxRate: 175 },
+          { id: 'york', label: 'York Stone / Premium Natural', desc: 'Heritage dressed stone & bespoke detailing', minRate: 175, maxRate: 225 }
+        ]
+      },
+      driveway: {
+        id: 'driveway',
+        name: 'Driveway & Block Paving',
+        hint: 'Block paving, gravel, resin-bound',
+        unit: 'm²',
+        minSize: 15,
+        maxSize: 140,
+        step: 1,
+        defaultSize: 40,
+        presets: [
+          { label: '1-Car', val: 25 },
+          { label: '2-Car', val: 45 },
+          { label: '3+ Cars', val: 75 }
+        ],
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h11l4 4h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+        tiers: [
+          { id: 'gravel', label: 'Decorative Gravel & Grid', desc: 'Stabilised cellular grid, Type 1 base & edging', minRate: 65, maxRate: 90 },
+          { id: 'block', label: 'Concrete Block Paving', desc: 'Heavy-duty sub-base, kiln-dried sand & edgings', minRate: 110, maxRate: 145 },
+          { id: 'resin', label: 'Resin-Bound Driveway', desc: 'UV-stable natural aggregate over permeable base', minRate: 130, maxRate: 170 }
+        ]
+      },
+      decking: {
+        id: 'decking',
+        name: 'Decking',
+        hint: 'Treated softwood or composite boards',
+        unit: 'm²',
+        minSize: 6,
+        maxSize: 60,
+        step: 1,
+        defaultSize: 18,
+        presets: [
+          { label: 'Compact', val: 12 },
+          { label: 'Medium', val: 20 },
+          { label: 'Large', val: 35 }
+        ],
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+        tiers: [
+          { id: 'softwood', label: 'Pressure-Treated Timber', desc: 'Grooved redwood boards on C24 treated frame', minRate: 110, maxRate: 140 },
+          { id: 'composite', label: 'Capped Composite Decking', desc: 'Slip-resistant, rot-proof boards & hidden clips', minRate: 165, maxRate: 215 }
+        ]
+      },
+      fencing: {
+        id: 'fencing',
+        name: 'Fencing & Gates',
+        hint: 'Closeboard, lap panels, concrete posts',
+        unit: 'm',
+        minSize: 3,
+        maxSize: 60,
+        step: 1,
+        defaultSize: 12,
+        presets: [
+          { label: 'Short Run', val: 6 },
+          { label: '1 Side', val: 12 },
+          { label: 'Full Plot', val: 28 }
+        ],
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3v18"/><path d="M12 3v18"/><path d="M20 3v18"/><path d="M2 8h20"/><path d="M2 16h20"/></svg>',
+        tiers: [
+          { id: 'lap_timber', label: '6ft Overlap Panels + Timber Posts', desc: 'Budget-friendly replacement panels & posts', minRate: 85, maxRate: 110 },
+          { id: 'closeboard_conc', label: '6ft Closeboard + Concrete Posts', desc: 'Heavy-duty featheredge, concrete posts & gravel boards', minRate: 125, maxRate: 160 }
+        ],
+        gatePrice: { min: 240, max: 340 }
+      },
+      lawn: {
+        id: 'lawn',
+        name: 'Turf & Artificial Grass',
+        hint: 'Fresh rolled turf or pet-friendly artificial',
+        unit: 'm²',
+        minSize: 10,
+        maxSize: 150,
+        step: 1,
+        defaultSize: 35,
+        presets: [
+          { label: 'Small Lawn', val: 20 },
+          { label: 'Medium', val: 45 },
+          { label: 'Large', val: 85 }
+        ],
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-9"/><path d="M12 13c-3-4-7-3-7 0 0 3 4 4 7 0Z"/><path d="M12 13c3-4 7-3 7 0 0 3-4 4-7 0Z"/></svg>',
+        tiers: [
+          { id: 'turf', label: 'Fresh Rolled Lawn Turf', desc: 'Cultivation, screened topsoil levelling & new turf', minRate: 24, maxRate: 34 },
+          { id: 'artificial', label: 'Premium Artificial Grass', desc: 'Compacted stone base, grano dust, membrane & 35mm+ pile', minRate: 75, maxRate: 100 }
+        ]
+      },
+      sleepers: {
+        id: 'sleepers',
+        name: 'Sleepers, Steps & Pergolas',
+        hint: 'Raised beds, garden steps, timber pergolas',
+        unit: 'm',
+        minSize: 2,
+        maxSize: 30,
+        step: 1,
+        defaultSize: 6,
+        presets: [
+          { label: 'Feature', val: 4 },
+          { label: 'Medium', val: 8 },
+          { label: 'Extensive', val: 15 }
+        ],
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M5 20V8l7-4 7 4v12"/></svg>',
+        tiers: [
+          { id: 'sleeper_wall', label: 'Oak / Softwood Sleeper Walls & Beds', desc: '2–3 courses high, concreted posts & heavy fixings', minRate: 130, maxRate: 175 },
+          { id: 'pergola_steps', label: 'Bespoke Garden Steps or Pergola', desc: 'Structural timber/stone feature build (per m / bay)', minRate: 220, maxRate: 320 }
+        ]
+      }
+    };
+
+    const PREP_MULTIPLIERS = {
+      standard: { label: 'Standard Dig-Out & Sub-Base', mult: 1.0 },
+      clearance: { label: 'Heavy Clearance / Old Patio Removal (+15%)', mult: 1.15 },
+      sloped: { label: 'Sloped Garden / Steps / Retaining (+22%)', mult: 1.22 }
+    };
+
+    let catalogue = JSON.parse(JSON.stringify(DEFAULT_CATALOGUE));
+    let selectedServices = ['patio'];
+    let serviceConfigs = {
+      patio: { tierId: 'porcelain', size: 24, includeGate: false },
+      driveway: { tierId: 'block', size: 40, includeGate: false },
+      decking: { tierId: 'composite', size: 18, includeGate: false },
+      fencing: { tierId: 'closeboard_conc', size: 12, includeGate: false },
+      lawn: { tierId: 'turf', size: 35, includeGate: false },
+      sleepers: { tierId: 'sleeper_wall', size: 6, includeGate: false }
+    };
+    let selectedPrep = 'standard';
+
+    function renderServiceGrid() {
+      const grid = document.getElementById('serviceGrid');
+      grid.innerHTML = Object.values(catalogue).map(srv => {
+        const isSelected = selectedServices.includes(srv.id);
+        return `
+          <button type="button" class="service-card ${isSelected ? 'selected' : ''}" onclick="toggleService('${srv.id}')" aria-pressed="${isSelected}">
+            <div class="service-icon">${srv.icon}</div>
+            <div class="service-info">
+              <div class="service-name">${srv.name}</div>
+              <div class="service-hint">${srv.hint}</div>
+            </div>
+            <div class="check-circle" aria-hidden="true">${isSelected ? '&#10003;' : ''}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleService(id) {
+      if (selectedServices.includes(id)) {
+        if (selectedServices.length === 1) return;
+        selectedServices = selectedServices.filter(item => item !== id);
+      } else {
+        selectedServices.push(id);
+      }
+      renderServiceGrid();
+      renderConfigurators();
+      recalculate();
+    }
+
+    function renderConfigurators() {
+      const container = document.getElementById('configuratorContainer');
+      container.innerHTML = selectedServices.map(id => {
+        const srv = catalogue[id];
+        const cfg = serviceConfigs[id];
+
+        const tierButtons = srv.tiers.map(t => `
+          <button type="button" class="option-btn ${cfg.tierId === t.id ? 'active' : ''}" onclick="selectTier('${id}', '${t.id}')">
+            <div>
+              <div class="option-btn-title">${t.label}</div>
+              <div class="option-btn-sub">${t.desc}</div>
+            </div>
+            <span class="option-btn-rate">&pound;${t.minRate}&ndash;&pound;${t.maxRate}/${srv.unit}</span>
+          </button>
+        `).join('');
+
+        const presetPills = srv.presets.map(p => `
+          <button type="button" class="preset-pill ${cfg.size === p.val ? 'active' : ''}" onclick="updateSize('${id}', ${p.val})">
+            <span class="preset-pill-name">${p.label}</span>
+            <span class="preset-pill-val">${p.val} ${srv.unit}</span>
+          </button>
+        `).join('');
+
+        const gateOption = id === 'fencing' ? `
+          <label class="toggle-row">
+            <span>
+              <strong style="display:block; font-size:0.86rem;">Add Matching Garden Gate</strong>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Heavy-duty framed gate, hinges, latch &amp; post (+&pound;${srv.gatePrice.min}&ndash;&pound;${srv.gatePrice.max})</span>
+            </span>
+            <input type="checkbox" ${cfg.includeGate ? 'checked' : ''} onchange="toggleGate(this.checked)" />
+          </label>
+        ` : '';
+
+        return `
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-title">${srv.name}</div>
+              ${selectedServices.length > 1 ? `<button type="button" class="remove-btn" onclick="toggleService('${id}')">Remove</button>` : ''}
+            </div>
+            <label class="field-label">Select Material / Specification</label>
+            <div class="option-list">${tierButtons}</div>
+            <label class="field-label">Approximate Area / Length</label>
+            <div class="preset-row">${presetPills}</div>
+            <div class="slider-box">
+              <div class="slider-top">
+                <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Slide to adjust exact size:</span>
+                <span class="slider-val-badge" id="sizeBadge-${id}">${cfg.size} ${srv.unit}</span>
+              </div>
+              <input type="range" min="${srv.minSize}" max="${srv.maxSize}" step="${srv.step}" value="${cfg.size}" oninput="updateSize('${id}', Number(this.value))" />
+              <div class="slider-scale">
+                <span>${srv.minSize} ${srv.unit}</span>
+                <span>${Math.round((srv.minSize + srv.maxSize) / 2)} ${srv.unit}</span>
+                <span>${srv.maxSize} ${srv.unit}</span>
+              </div>
+            </div>
+            ${gateOption}
+          </div>
+        `;
+      }).join('');
+    }
+    
+      /* ==========================================================================
+       USER INTERACTION HANDLERS & LIVE PRICING ENGINE
+       ========================================================================== */
+    function selectTier(serviceId, tierId) {
+      serviceConfigs[serviceId].tierId = tierId;
+      renderConfigurators();
+      recalculate();
+    }
+
+    function updateSize(serviceId, newSize) {
+      serviceConfigs[serviceId].size = newSize;
+      const badge = document.getElementById(`sizeBadge-${serviceId}`);
+      if (badge) {
+        badge.textContent = `${newSize} ${catalogue[serviceId].unit}`;
+      }
+      renderConfigurators();
+      recalculate();
+    }
+
+    function toggleGate(checked) {
+      serviceConfigs.fencing.includeGate = checked;
+      recalculate();
+    }
+
+    function selectPrep(prepKey) {
+      selectedPrep = prepKey;
+      document.querySelectorAll('#prepOptions .option-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.prep === prepKey);
+      });
+      recalculate();
+    }
+
+    function formatGBP(val) {
+      return '£' + Math.round(val).toLocaleString('en-GB');
+    }
+
+    function roundToNearest50(val) {
+      return Math.round(val / 50) * 50;
+    }
+
+    function calculateQuoteData() {
+      const prepObj = PREP_MULTIPLIERS[selectedPrep];
+      let rawMin = 0;
+      let rawMax = 0;
+      const lineItems = [];
+
+      selectedServices.forEach(id => {
+        const srv = catalogue[id];
+        const cfg = serviceConfigs[id];
+        const tier = srv.tiers.find(t => t.id === cfg.tierId) || srv.tiers[0];
+
+        let itemMin = cfg.size * tier.minRate * prepObj.mult;
+        let itemMax = cfg.size * tier.maxRate * prepObj.mult;
+
+        lineItems.push({
+          name: `${srv.name} — ${tier.label}`,
+          meta: `Approx. ${cfg.size} ${srv.unit}${selectedPrep !== 'standard' ? ' • ' + prepObj.label : ''}`,
+          min: roundToNearest50(itemMin),
+          max: roundToNearest50(itemMax)
+        });
+
+        rawMin += itemMin;
+        rawMax += itemMax;
+
+        if (id === 'fencing' && cfg.includeGate) {
+          lineItems.push({
+            name: 'Matching Heavy-Duty Garden Gate',
+            meta: 'Includes framed gate, ironmongery & hanging post',
+            min: srv.gatePrice.min,
+            max: srv.gatePrice.max
+          });
+          rawMin += srv.gatePrice.min;
+          rawMax += srv.gatePrice.max;
+        }
+      });
+
+      return {
+        totalMin: roundToNearest50(rawMin),
+        totalMax: roundToNearest50(rawMax),
+        prepLabel: prepObj.label,
+        lineItems
+      };
+    }
+
+    function recalculate() {
+      const data = calculateQuoteData();
+      const rangeStr = `${formatGBP(data.totalMin)} – ${formatGBP(data.totalMax)}`;
+
+      document.getElementById('estimateRange').textContent = rangeStr;
+      document.getElementById('stickyPriceVal').textContent = rangeStr;
+
+      const breakdownEl = document.getElementById('breakdownList');
+      breakdownEl.innerHTML = data.lineItems.map(item => `
+        <div class="breakdown-item">
+          <div>
+            <span class="breakdown-item-name">${item.name}</span>
+            <span class="breakdown-item-meta">${item.meta}</span>
+          </div>
+          <div class="breakdown-item-price">${formatGBP(item.min)} – ${formatGBP(item.max)}</div>
+        </div>
+      `).join('');
+
+      if (document.getElementById('dispatchPanel').classList.contains('visible')) {
+        buildDispatchSummary();
+      }
+    }
+
+    /* ==========================================================================
+       LEAD CAPTURE & ONE-TAP WHATSAPP / MESSENGER / EMAIL DISPATCH
+       ========================================================================== */
+    let latestSummaryText = '';
+
+    function handleGenerateQuote(event) {
+      event.preventDefault();
+      buildDispatchSummary();
+      const panel = document.getElementById('dispatchPanel');
+      panel.classList.add('visible');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function buildDispatchSummary() {
+      const name = document.getElementById('custName').value.trim() || 'Customer';
+      const postcode = document.getElementById('custPostcode').value.trim() || 'Not specified';
+      const phone = document.getElementById('custPhone').value.trim() || 'Not specified';
+      const notes = document.getElementById('custNotes').value.trim();
+      const data = calculateQuoteData();
+
+      const itemsBlock = data.lineItems
+        .map(item => `• ${item.name} (${item.meta}): ${formatGBP(item.min)} – ${formatGBP(item.max)}`)
+        .join('\n');
+
+      latestSummaryText =
+`Hi Des, I've just used the Easygardens Ballpark Estimator and would like to arrange a free site visit.
+
+*CUSTOMER DETAILS*
+Name: ${name}
+Postcode / Area: ${postcode}
+Phone: ${phone}
+
+*PROJECT ESTIMATE*
+${itemsBlock}
+Site Conditions: ${data.prepLabel}
+Estimated Ballpark Guide: ${formatGBP(data.totalMin)} – ${formatGBP(data.totalMax)}
+${notes ? `\nNotes: ${notes}` : ''}
+
+Sent via Easygardens Instant Estimator`;
+
+      document.getElementById('summaryPreview').textContent = latestSummaryText;
+
+      const waText = encodeURIComponent(latestSummaryText);
+      document.getElementById('whatsappLink').href = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${waText}`;
+
+      const emailSubj = encodeURIComponent(`Easygardens Quote Enquiry – ${name} (${postcode})`);
+      const emailBody = encodeURIComponent(latestSummaryText);
+      document.getElementById('emailLink').href = `mailto:${BUSINESS_CONFIG.emailAddress}?subject=${emailSubj}&body=${emailBody}`;
+    }
+
+    function copyForMessenger() {
+      if (!latestSummaryText) return;
+      navigator.clipboard.writeText(latestSummaryText).then(() => {
+        const btnText = document.getElementById('copyBtnText');
+        btnText.textContent = '✓ Copied! Now Paste into Facebook Messenger';
+        setTimeout(() => {
+          btnText.textContent = 'Copy Quote Summary to Paste in Facebook Messenger';
+        }, 4000);
+      }).catch(() => {
+        alert('Summary ready — please select and copy the text box above to paste into Messenger.');
+      });
+    }
+
+    /* ==========================================================================
+       OWNER RATE EDITOR (FOOTER CUSTOMISER FOR DES)
+       ========================================================================== */
+    function toggleOwnerPanel() {
+      const panel = document.getElementById('ownerPanel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        renderOwnerInputs();
+      }
+    }
+
+    function renderOwnerInputs() {
+      const container = document.getElementById('ownerRateInputs');
+      let html = '<div class="owner-grid">';
+      Object.values(catalogue).forEach(srv => {
+        srv.tiers.forEach(tier => {
+          html += `
+            <div class="owner-row">
+              <label>${srv.name}: ${tier.label} (&pound;/${srv.unit})</label>
+              <div class="owner-inputs">
+                <input type="number" id="rate-min-${srv.id}-${tier.id}" value="${tier.minRate}" aria-label="Min rate" />
+                <span>to</span>
+                <input type="number" id="rate-max-${srv.id}-${tier.id}" value="${tier.maxRate}" aria-label="Max rate" />
+              </div>
+            </div>
+          `;
+        });
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function saveOwnerRates() {
+      Object.values(catalogue).forEach(srv => {
+        srv.tiers.forEach(tier => {
+          const minEl = document.getElementById(`rate-min-${srv.id}-${tier.id}`);
+          const maxEl = document.getElementById(`rate-max-${srv.id}-${tier.id}`);
+          if (minEl && maxEl) {
+            tier.minRate = Math.max(1, Number(minEl.value) || tier.minRate);
+            tier.maxRate = Math.max(tier.minRate, Number(maxEl.value) || tier.maxRate);
+          }
+        });
+      });
+      localStorage.setItem('easygardens_custom_catalogue_v1', JSON.stringify(catalogue));
+      renderConfigurators();
+      recalculate();
+      alert('Rates updated and saved on this device!');
+    }
+
+    function resetOwnerRates() {
+      localStorage.removeItem('easygardens_custom_catalogue_v1');
+      catalogue = JSON.parse(JSON.stringify(DEFAULT_CATALOGUE));
+      renderOwnerInputs();
+      renderConfigurators();
+      recalculate();
+      alert('Rates reset to default 2026 Cheshire guide prices.');
+    }
+
+    function copyUpdatedConfig() {
+      const jsonStr = JSON.stringify(catalogue, null, 2);
+      navigator.clipboard.writeText(jsonStr).then(() => {
+        alert('Updated rate settings copied to clipboard! Paste into DEFAULT_CATALOGUE in your HTML file to make permanent.');
+      });
+    }
+
+    /* ==========================================================================
+       INITIALISATION & LOCAL STORAGE RESTORE
+       ========================================================================== */
+    (function init() {
+      try {
+        const saved = localStorage.getItem('easygardens_custom_catalogue_v1');
+        if (saved) {
+          catalogue = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('Could not restore saved rates', e);
+      }
+      renderServiceGrid();
+      renderConfigurators();
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
+
           /* ==========================================================================
        USER INTERACTION HANDLERS & LIVE PRICING ENGINE
        ========================================================================== */
